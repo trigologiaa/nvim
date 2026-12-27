@@ -46,7 +46,7 @@ return {
 			local v = vim.version()
 			local nvim_v = string.format(" v%d.%d.%d", v.major, v.minor, v.patch)
 			local mason_path = vim.fn.stdpath("data") .. "/mason/packages"
-			local lsp_count = 0
+			local mason_count = 0
 			local p = vim.loop.fs_scandir(mason_path)
 			if p then
 				while true do
@@ -54,10 +54,10 @@ return {
 					if not name then
 						break
 					end
-					lsp_count = lsp_count + 1
+					mason_count = mason_count + 1
 				end
 			end
-			local mason_info = string.format(" LSPs: %d", lsp_count)
+			local mason_info = string.format(" Mason: %d packages", mason_count)
 			local stats = require("lazy").stats()
 			local ms = (math.floor(stats.startuptime * 100 + 0.5) / 100)
 			local lazy_info = string.format(" %d/%d plugins", stats.loaded, stats.count)
