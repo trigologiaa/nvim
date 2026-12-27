@@ -44,7 +44,7 @@ Start Neovim. lazy.nvim will install the plugins on the first run. Then restore 
 :Mason
 ```
 
-Parsers listed in `lua/plugins/syntax/nvim-treesitter.lua` are installed by nvim-treesitter on startup. Run `:TSUpdate` after updating Neovim or the plugin.
+Parsers listed in `lua/plugins/syntax/nvim-treesitter.lua` are installed by nvim-treesitter after the UI starts. Run `:TSUpdate` after updating Neovim or the plugin.
 
 ## Layout
 

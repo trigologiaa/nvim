@@ -11,7 +11,7 @@ return {
 		ts.setup({
 			install_dir = vim.fn.stdpath("data") .. "/site",
 		})
-		ts.install({
+		local parsers = {
 			"gh_actions_expressions",
 			"go",
 			"gomod",
@@ -45,6 +45,13 @@ return {
 			"kotlin",
 			"toml",
 			"bash",
+		}
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "VeryLazy",
+			once = true,
+			callback = function()
+				ts.install(parsers)
+			end,
 		})
 		vim.api.nvim_create_autocmd("FileType", {
 			callback = function(ev)
