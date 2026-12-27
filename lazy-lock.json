@@ -76,6 +76,7 @@
   "nvim-web-devicons": { "branch": "master", "commit": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b" },
   "octo.nvim": { "branch": "master", "commit": "4b229445735c394ad9659ab28dc9285a26782356" },
   "octohub.nvim": { "branch": "main", "commit": "cc347c1563a3500fdeed3a892518cb548a196fa9" },
+  "opencode.nvim": { "branch": "main", "commit": "538cabf2f94fec9e7113faa641d2109b376f41ef" },
   "pickme.nvim": { "branch": "main", "commit": "c5c52b4d1690e0cdbd41e5e223ab3e0540e23bad" },
   "pipeline.nvim": { "branch": "main", "commit": "a20d84a1476b3d25990e81f9e27d2d4182d3ddab" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },

@@ -81,6 +81,11 @@ return {
 			lualine_x = {
 				"encoding",
 				"fileformat",
+				{
+					function()
+						return require("opencode").statusline()
+					end,
+				},
 				"filetype",
 				"lsp_status",
 			},

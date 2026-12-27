@@ -87,6 +87,9 @@ require("lazy").setup({
 			import = "plugins.color",
 		},
 		{
+			import = "plugins.ai",
+		},
+		{
 			import = "plugins.bars_and_lines",
 		},
 		{

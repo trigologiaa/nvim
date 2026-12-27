@@ -1,5 +1,5 @@
-local function map(mode, lhs, rhs, desc)
-	vim.keymap.set(mode, lhs, rhs, { silent = true, noremap = true, desc = desc })
+local function map(mode, lhs, rhs, desc, opts)
+	vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { silent = true, noremap = true, desc = desc }, opts or {}))
 end
 
 map("n", "<leader>A", "<cmd>WhichKey<CR>", "Which-Key Pop-Up Menu Interface")
@@ -11,6 +11,18 @@ map("v", "<leader>T", "<cmd>Babel<CR>", "translate selection")
 map({ "n", "v" }, "<leader>aa", function()
 	require("tiny-code-action").code_action()
 end, "LSP [a]ctions")
+map("n", "<leader>aof", function()
+	local path = vim.api.nvim_buf_get_name(0)
+	if path ~= "" then
+		require("opencode").mention(path)
+	end
+end, "Mention current file to OpenCode")
+map("n", "<leader>aol", function()
+	return require("opencode").operator() .. "_"
+end, "Mention line to OpenCode", { expr = true })
+map({ "n", "x" }, "<leader>aom", function()
+	return require("opencode").operator()
+end, "Mention motion to OpenCode", { expr = true })
 
 -- b: Buffers
 map("n", "<leader>bb", "<C-^>", "switch [b]uffers")
