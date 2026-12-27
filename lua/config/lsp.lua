@@ -34,6 +34,11 @@ vim.lsp.config("gopls", {
 vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {
+			diagnostics = {
+				globals = {
+					"vim",
+				},
+			},
 			codeLens = {
 				enable = true,
 			},
@@ -62,6 +67,14 @@ vim.lsp.config("ruff", {
 	},
 })
 
+-- Filetypes used by LSP configs that Neovim does not detect yet
+vim.filetype.add({
+	extension = {
+		gotmpl = "gotmpl",
+		mdx = "markdown.mdx",
+	},
+})
+
 -- C
 vim.lsp.config("clangd", {
 	cmd = {
@@ -70,6 +83,13 @@ vim.lsp.config("clangd", {
 		"--clang-tidy",
 		"--header-insertion=never",
 		"--fallback-style=llvm",
+	},
+	filetypes = {
+		"c",
+		"cpp",
+		"objc",
+		"objcpp",
+		"cuda",
 	},
 })
 
@@ -117,6 +137,17 @@ vim.lsp.config("kotlin_language_server", {
 	},
 })
 
+vim.lsp.config("vhdl_ls", {
+	filetypes = {
+		"vhdl",
+	},
+	root_markers = {
+		".git",
+		"vhdl_ls.toml",
+	},
+	workspace_required = false,
+})
+
 -- TypeScript / JavaScript (also serves .vue files in hybrid mode with vue_ls)
 vim.lsp.config("vtsls", {
 	settings = {
@@ -146,7 +177,7 @@ vim.lsp.config("vtsls", {
 })
 
 -- Hyprland
-vim.filetype.add({
+vim.lsp.config("hyprls", {
 	settings = {
 		hyprls = {
 			preferIgnoreFile = true,

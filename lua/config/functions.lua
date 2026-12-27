@@ -1,16 +1,16 @@
 local M = {}
 
-local function get_lint_command(ft, file)
-	local is_maven = vim.fn.findfile("pom.xml", ".;") ~= ""
-	local cmds = {
-		go = "golangci-lint run " .. vim.fn.expand("%:p:h"),
-		lua = "selene " .. file,
-		python = "ruff check " .. file,
-		r = "Rscript -e \"lintr::lint('" .. file .. "')\"",
-		c = "cpplint " .. file,
-		java = is_maven and "mvn checkstyle:check" or "echo 'pom.xml not detected for checkstyle'",
-	}
-	return cmds[ft]
+local function get_c_run_command(file)
+	local has_makefile = vim.fn.filereadable("Makefile") == 1
+	if has_makefile then
+		if vim.fn.filereadable("bin/app") == 1 then
+			return "make && bin/app"
+		end
+		local binary_name = vim.fn.expand("%:t:r")
+		return "make && ./" .. binary_name
+	else
+		return "gcc " .. file .. " -o /tmp/main && /tmp/main"
+	end
 end
 
 local function get_java_run_command(file)
@@ -32,17 +32,18 @@ local function get_java_run_command(file)
 	return string.format('mvn compile exec:java -Dexec.mainClass="%s"', full_class)
 end
 
-local function get_c_run_command(file)
-	local has_makefile = vim.fn.filereadable("Makefile") == 1
-	if has_makefile then
-		if vim.fn.filereadable("bin/app") == 1 then
-			return "make && bin/app"
-		end
-		local binary_name = vim.fn.expand("%:t:r")
-		return "make && ./" .. binary_name
-	else
-		return "gcc " .. file .. " -o /tmp/main && /tmp/main"
-	end
+local function get_lint_command(ft, file)
+	local is_maven = vim.fn.findfile("pom.xml", ".;") ~= ""
+	local cmds = {
+		go = "golangci-lint run " .. vim.fn.expand("%:p:h"),
+		lua = "selene " .. file,
+		python = "ruff check " .. file,
+		r = "Rscript -e \"lintr::lint('" .. file .. "')\"",
+		c = "cpplint " .. file,
+		java = is_maven and "mvn checkstyle:check" or "echo 'pom.xml not detected for checkstyle'",
+		vhdl = "vsg -of syntastic -f " .. vim.fn.shellescape(file),
+	}
+	return cmds[ft]
 end
 
 local function get_run_command(ft, file)
@@ -55,27 +56,6 @@ local function get_run_command(ft, file)
 		java = get_java_run_command(file),
 	}
 	return cmds[ft]
-end
-
-M.toggle_cursor_animation = function()
-	local status, _ = pcall(vim.cmd, "SmearCursorToggle")
-	if not status then
-		vim.notify("SmearCursor not found", vim.log.levels.ERROR)
-		return
-	end
-	if vim.g.smear_cursor_enabled == nil then
-		vim.g.smear_cursor_enabled = true
-	end
-	if vim.g.smear_cursor_enabled == nil then
-		vim.g.smear_cursor_enabled = true
-	end
-	if vim.g.smear_cursor_enabled then
-		vim.g.smear_cursor_enabled = false
-		vim.notify("Cursor animation disabled", vim.log.levels.WARN, { title = "UI" })
-	else
-		vim.g.smear_cursor_enabled = true
-		vim.notify("Cursor animation enabled", vim.log.levels.INFO, { title = "UI" })
-	end
 end
 
 M.toggle_diagnostics = function()
@@ -116,24 +96,6 @@ M.toggle_inlay_hints = function()
 	end
 end
 
-M.toggle_motion_hints = function()
-	local status, _ = pcall(vim.cmd, "Precognition toggle")
-	if not status then
-		vim.notify("Precognition plugin not found", vim.log.levels.ERROR)
-		return
-	end
-	if vim.g.motion_hints_enabled == nil then
-		vim.g.motion_hints_enabled = true
-	end
-	if vim.g.motion_hints_enabled then
-		vim.g.motion_hints_enabled = false
-		vim.notify("Motion hints disabled", vim.log.levels.WARN, { title = "UI" })
-	else
-		vim.g.motion_hints_enabled = true
-		vim.notify("Motion hints enabled", vim.log.levels.INFO, { title = "UI" })
-	end
-end
-
 M.toggle_transparency = function()
 	local status, catppuccin = pcall(require, "catppuccin")
 	if not status then
@@ -151,13 +113,11 @@ M.toggle_transparency = function()
 end
 
 M.toggle_ui = function()
-	M.toggle_motion_hints()
 	M.toggle_inlay_hints()
 	M.toggle_autoformat()
-	M.toggle_cursor_animation()
 	M.toggle_transparency()
 	M.toggle_diagnostics()
-	vim.notify("trigologiaa: UI toggled", vim.log.levels.INFO, { title = "UI" })
+	vim.notify("UI toggled", vim.log.levels.INFO, { title = "UI" })
 end
 
 M.toggle_csv_view = function()
@@ -303,7 +263,7 @@ M.new_file = function()
 	local dir = vim.fn.expand("%:p:h") .. "/"
 	vim.ui.input({ prompt = "New file name: ", default = dir, completion = "file" }, function(input)
 		if input and input ~= "" then
-			vim.cmd("e " .. input)
+			vim.cmd("edit " .. vim.fn.fnameescape(input))
 		end
 	end)
 end

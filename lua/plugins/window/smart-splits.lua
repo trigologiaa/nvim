@@ -2,7 +2,6 @@ return {
 	"mrjones2014/smart-splits.nvim",
 	enabled = true,
 	event = "VeryLazy",
-	build = "./kitty/install-kittens.bash",
 	opts = {
 		ignored_buftypes = {
 			"nofile",
@@ -12,19 +11,23 @@ return {
 		ignored_filetypes = {
 			"NvimTree",
 		},
-		default_amount = 3,
-		at_edge = "stop",
-		float_win_behavior = "previous",
-		move_cursor_same_row = false,
-		cursor_follows_swapped_bufs = false,
-		ignored_events = {
-			"BufEnter",
-			"WinEnter",
+		resize = {
+			amount = 3,
+			ignored_events = {
+				"BufEnter",
+				"WinEnter",
+			},
 		},
-		multiplexer_integration = nil,
-		disable_multiplexer_nav_when_zoomed = true,
-		kitty_password = nil,
-		zellij_move_focus_or_tab = true,
-		log_level = "info",
+		move = {
+			at_edge = "stop",
+			float = "previous",
+			same_row = false,
+		},
+		swap = {
+			move_cursor = false,
+		},
+		log = {
+			level = "info",
+		},
 	},
 }

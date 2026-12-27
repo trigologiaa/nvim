@@ -2,6 +2,7 @@ return {
 	"folke/which-key.nvim",
 	enabled = true,
 	event = "VeryLazy",
+	cmd = "WhichKey",
 	opts = {
 		preset = "helix",
 		delay = function(ctx)

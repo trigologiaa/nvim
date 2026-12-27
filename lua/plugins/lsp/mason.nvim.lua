@@ -2,6 +2,13 @@ return {
 	"mason-org/mason.nvim",
 	enabled = true,
 	event = "VeryLazy",
+	cmd = {
+		"Mason",
+		"MasonInstall",
+		"MasonUninstall",
+		"MasonUpdate",
+		"MasonLog",
+	},
 	opts = {
 		PATH = "skip",
 		log_level = vim.log.levels.INFO,

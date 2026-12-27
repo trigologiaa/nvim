@@ -13,6 +13,9 @@ return {
 			java = {
 				"checkstyle",
 			},
+			vhdl = {
+				"vsg",
+			},
 		}
 		vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
 			group = vim.api.nvim_create_augroup("user_lint", { clear = true }),

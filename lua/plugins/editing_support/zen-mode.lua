@@ -3,6 +3,7 @@ return {
 	enabled = true,
 	dependencies = "folke/twilight.nvim",
 	event = "BufReadPost",
+	cmd = "ZenMode",
 	opts = {
 		window = {
 			backdrop = 0.95,

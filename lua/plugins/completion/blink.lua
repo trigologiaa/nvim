@@ -1,9 +1,4 @@
 return {
-	diagnostics = {
-		globals = {
-			"vim",
-		},
-	},
 	"saghen/blink.cmp",
 	enabled = true,
 	event = "InsertEnter",
@@ -11,7 +6,7 @@ return {
 		"onsails/lspkind.nvim",
 		"xzbdmw/colorful-menu.nvim",
 		"rafamadriz/friendly-snippets",
-		"Kaiser-Yang/blink-cmp-git",
+		-- "Kaiser-Yang/blink-cmp-git",
 		"disrupted/blink-cmp-conventional-commits",
 		-- "mikavilpas/blink-ripgrep.nvim",
 		"bydlw98/blink-cmp-env",
@@ -69,7 +64,7 @@ return {
 				"env",
 				-- "ripgrep",
 				"conventional_commits",
-				"git",
+				-- "git",
 				"lsp",
 				"path",
 				"snippets",
@@ -143,10 +138,10 @@ return {
 					end,
 					opts = {},
 				},
-				git = {
-					module = "blink-cmp-git",
-					name = "Git",
-				},
+				-- git = {
+				-- 	module = "blink-cmp-git",
+				-- 	name = "Git",
+				-- },
 				lazydev = {
 					name = "LazyDev",
 					module = "lazydev.integrations.blink",

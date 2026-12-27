@@ -7,5 +7,11 @@ return {
 		"DEBUG",
 	},
 	runner = "pytest",
-	python = ".venv/bin/python",
+	python = function(root)
+		local venv = root .. "/.venv/bin/python"
+		if vim.fn.executable(venv) == 1 then
+			return { venv }
+		end
+		return { "python3" }
+	end,
 }

@@ -4,6 +4,12 @@ return {
 	ft = {
 		"go",
 		"lua",
+		"python",
+		"java",
+		"c",
+		"typescript",
+		"javascript",
+		"ruby",
 	},
 	dependencies = {
 		"nvim-neotest/nvim-nio",

@@ -118,11 +118,9 @@ map("n", "<leader>ts", "<cmd>lua require('neotest').run.stop()<CR>", "[s]top tes
 map("n", "<leader>tt", "<cmd>lua require('neotest').run.run(vim.fn.expand('%'))<CR>", "run [t]ests")
 
 -- u: UI / Appearance
-map("n", "<leader>uc", require("config.functions").toggle_cursor_animation, "toggle [c]ursor animation")
 map("n", "<leader>ud", require("config.functions").toggle_diagnostics, "toggle [d]iagnostics")
 map("n", "<leader>uf", require("config.functions").toggle_autoformat, "toggle auto[f]ormat")
 map("n", "<leader>uh", require("config.functions").toggle_inlay_hints, "toggle inlay [h]ints")
-map("n", "<leader>um", require("config.functions").toggle_motion_hints, "toggle [m]otion hints")
 map("n", "<leader>ut", require("config.functions").toggle_transparency, "toggle [t]ransparent background")
 map("n", "<leader>uu", require("config.functions").toggle_ui, "toggle [u]i")
 map("n", "<leader>uv", require("config.functions").toggle_csv_view, "toggle cs[v] view")

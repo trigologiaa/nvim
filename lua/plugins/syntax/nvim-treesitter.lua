@@ -30,6 +30,21 @@ return {
 			"xml",
 			"c",
 			"make",
+			"vhdl",
+			"vue",
+			"hyprlang",
+			"vimdoc",
+			"markdown",
+			"markdown_inline",
+			"javascript",
+			"typescript",
+			"tsx",
+			"ruby",
+			"r",
+			"sql",
+			"kotlin",
+			"toml",
+			"bash",
 		})
 		vim.api.nvim_create_autocmd("FileType", {
 			callback = function(ev)

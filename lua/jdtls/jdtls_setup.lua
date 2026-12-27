@@ -36,12 +36,6 @@ function M.setup()
 			workspace_dir,
 		},
 		root_dir = root_dir,
-		settings = {
-			java = {},
-		},
-		init_options = {
-			bundles = {},
-		},
 		capabilities = capabilities,
 	}
 	require("jdtls").start_or_attach(config)

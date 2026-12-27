@@ -1,8 +1,23 @@
 return {
 	"stevearc/conform.nvim",
 	enabled = true,
-	event = "BufReadPost",
+	event = "BufReadPre",
+	cmd = {
+		"ConformInfo",
+	},
 	opts = {
+		formatters = {
+			vsg = {
+				prepend_args = {
+					"-c",
+					vim.fn.expand("~/.config/vsg/config.yaml"),
+				},
+				exit_codes = {
+					0,
+					1,
+				},
+			},
+		},
 		formatters_by_ft = {
 			go = {
 				"gofumpt",
@@ -41,6 +56,9 @@ return {
 				"markdownlint-cli2",
 				"prettier",
 			},
+			vhdl = {
+				"vsg",
+			},
 			erb = {
 				"erb_format",
 			},
@@ -49,7 +67,10 @@ return {
 			if vim.g.disable_autoformat then
 				return
 			end
-			return { timeout_ms = 2000, lsp_format = "fallback" }
+			return {
+				timeout_ms = 2000,
+				lsp_format = "fallback",
+			}
 		end,
 	},
 }

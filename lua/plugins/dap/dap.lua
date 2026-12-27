@@ -1,5 +1,17 @@
 return {
 	"mfussenegger/nvim-dap",
+	cmd = {
+		"DapToggleBreakpoint",
+		"DapContinue",
+		"DapNew",
+		"DapStepInto",
+		"DapStepOver",
+		"DapStepOut",
+		"DapPause",
+		"DapRestartFrame",
+		"DapTerminate",
+		"DapShowLog",
+	},
 	dependencies = {
 		"mfussenegger/nvim-dap-python",
 		"leoluz/nvim-dap-go",
@@ -14,19 +26,20 @@ return {
 		"java",
 		"c",
 		"typescript",
-		"java",
+		"javascript",
+		"ruby",
 	},
 	config = function()
 		local dap = require("dap")
-		local debugpy_path = vim.fn.expand("~/.local/share/nvim/mason/packages/debugpy/venv/bin/python")
+		local mason = vim.fn.stdpath("data") .. "/mason"
+		local debugpy_path = mason .. "/packages/debugpy/venv/bin/python"
 		require("dap-go").setup()
 		require("dap-python").setup(debugpy_path)
 		require("dap-ruby").setup()
 		require("dap-python").test_runner = "pytest"
-		local mason_pkg_path = vim.fn.expand("~/.local/share/nvim/mason/packages/local-lua-debugger-vscode/extension/")
+		local mason_pkg_path = mason .. "/packages/local-lua-debugger-vscode/extension/"
 		local adapter_path = mason_pkg_path .. "extension/debugAdapter.js"
-		local install_path =
-			vim.fn.expand("~/.local/share/nvim/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js")
+		local install_path = mason .. "/packages/js-debug-adapter/js-debug/src/dapDebugServer.js"
 		dap.adapters["pwa-node"] = {
 			type = "server",
 			host = "localhost",

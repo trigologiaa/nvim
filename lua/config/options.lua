@@ -1,3 +1,9 @@
+-- Deshabilitar providers remotos que no se usan
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
 vim.opt.number = true
 vim.opt.relativenumber = true

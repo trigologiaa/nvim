@@ -28,7 +28,7 @@ return {
 	},
 	opts = function(_, opts)
 		opts.adapters = opts.adapters or {}
-		opts.adapters["neotest-vitest"] = {}
+		opts.adapters["neotest-vitest"] = require("config.test.vitest")
 		opts.adapters["neotest-jest"] = require("config.test.jest")
 		opts.adapters["neotest-python"] = require("config.test.pytest")
 		opts.adapters["neotest-busted"] = require("config.test.busted")
